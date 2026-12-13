@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-12-13T01:20:51Z",
+  "environment": {
+    "python": "3.12.3",
+    "fastapi": "0.168.0",
+    "azure-functions": "1.26.0",
+    "pyjwt": "2.15.1",
+    "checkov": "3.4.14",
+    "bicep": "Bicep CLI version 0.49.2 (b34271ac51)"
+  },
+  "results": {
+    "pytest": "38 passed",
+    "checkov_bicep": "Passed checks: 18, Failed checks: 8"
+  },
+  "steps": [
+    {
+      "step": "pytest (broker, gateway, end-to-end, functions, infra artefacts)",
+      "passed": true,
+      "detail": "38 passed, 1 warning in 0.49s"
+    },
+    {
+      "step": "bicep build (no errors)",
+      "passed": true,
+      "detail": "}"
+    },
+    {
+      "step": "checkov bicep: findings equal the documented accepted set",
+      "passed": true,
+      "detail": "unexpected=[] missing=[]"
+    }
+  ],
+  "all_passed": true,
+  "not_validated": [
+    "execution on the Azure Functions host",
+    "real Azure Service Bus / APIM behaviour",
+    "any deployment",
+    "Microsoft's Service Bus emulator (needs Docker)"
+  ]
+}

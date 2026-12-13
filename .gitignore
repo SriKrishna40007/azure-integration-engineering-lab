@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# Build and local runtime
+.build/
+.python_packages/
+local.settings.json
+*.db
+*.sqlite3
+# Local secrets
+.env
+.env.*
+!.env.example

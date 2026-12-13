@@ -1,0 +1,17 @@
+<policies>
+  <inbound>
+    <base />
+    <check-header name="Ocp-Apim-Subscription-Key" failed-check-httpcode="401" failed-check-error-message="invalid subscription key" ignore-case="true" />
+    <validate-jwt header-name="Authorization" failed-validation-httpcode="401" require-expiration-time="true" require-scheme="Bearer">
+      <openid-config url="https://login.microsoftonline.com/{{tenant-id}}/v2.0/.well-known/openid-configuration" />
+      <audiences><audience>api://orders</audience></audiences>
+      <required-claims><claim name="scp" match="any"><value>orders.write</value></claim></required-claims>
+    </validate-jwt>
+    <rate-limit-by-key calls="30" renewal-period="60" counter-key="@(context.Subscription.Id)" />
+    <set-header name="x-correlation-id" exists-action="skip"><value>@(Guid.NewGuid().ToString())</value></set-header>
+    <set-backend-service backend-id="orders-function" />
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /><set-header name="x-correlation-id" exists-action="override"><value>@(context.Request.Headers.GetValueOrDefault("x-correlation-id",""))</value></set-header></outbound>
+  <on-error><base /></on-error>
+</policies>
